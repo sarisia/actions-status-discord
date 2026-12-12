@@ -1,5 +1,5 @@
-name: "Actions Status Discord"
-description: "Post Github Actions CI status to Discord"
+name: "Actions Status Discord (and Slack)"
+description: "Post Github Actions CI status to Discord and Slack"
 author: "Sarisia"
 
 inputs:
