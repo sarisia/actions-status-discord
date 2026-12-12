@@ -4,7 +4,7 @@ Post GitHub Actions status to Discord as an beautiful embed
 
 | Discord | Slack |
 | - | - |
-| ![image](https://user-images.githubusercontent.com/33576079/212482263-31456af9-6a9f-4110-82ad-cd3df738bddb.png) | |
+| <img width="335" height="224" alt="image" src="https://github.com/user-attachments/assets/c0aa6da3-093d-4341-9577-47349e6fbc4f" /> | <img width="398" height="225" alt="image" src="https://github.com/user-attachments/assets/8b504995-a2dd-4006-a29c-954061ab09f5" /> |
 
 - :sushi: **_Super Easy!_** Works perfectly out of the box, also super customizable!
 - :sushi: **_OS & Arch-agnostic!_** Tested against all GitHub-hosted runners including Ubuntu ARM and macOS Apple Silicon. [Check out test workflow](https://github.com/sarisia/actions-status-discord/actions/workflows/release.yml)
@@ -21,7 +21,7 @@ Post GitHub Actions status to Discord as an beautiful embed
     webhook: ${{ secrets.DISCORD_WEBHOOK }}
 ```
 
-![image](https://user-images.githubusercontent.com/33576079/212482274-7d4ee492-69b5-4d61-844d-b1af05e4380a.png)
+<img width="335" height="224" alt="image" src="https://github.com/user-attachments/assets/c0aa6da3-093d-4341-9577-47349e6fbc4f" />
 
 ### Slack
 
@@ -39,6 +39,8 @@ Post GitHub Actions status to Discord as an beautiful embed
     webhook-type: incoming-webhook
     payload: ${{ steps.status.outputs.slack_payload }}
 ```
+
+<img width="398" height="225" alt="image" src="https://github.com/user-attachments/assets/8b504995-a2dd-4006-a29c-954061ab09f5" />
 
 See [Post to Slack](#post-to-slack) for details.
 
@@ -62,7 +64,7 @@ See [Post to Slack](#post-to-slack) for details.
 
 | Discord | Slack |
 | - | - |
-| ![image](https://user-images.githubusercontent.com/33576079/212482303-c5813211-95be-4599-ac3d-e93cdd6d33c5.png) | |
+| <img width="402" height="606" alt="image" src="https://github.com/user-attachments/assets/fd0b2820-7388-40ef-8bb1-b2334ee99a57" /> | <img width="437" height="742" alt="image" src="https://github.com/user-attachments/assets/72105f19-8f79-446d-8425-4d85958e9e57" /> |
 
 ### No detail
 
@@ -81,7 +83,7 @@ See [Post to Slack](#post-to-slack) for details.
 
 | Discord | Slack |
 | - | - |
-| ![image](https://user-images.githubusercontent.com/33576079/212482315-52429bbd-b7b9-456a-8ee8-ee26aa2a0fb1.png) | |
+| <img width="283" height="127" alt="image" src="https://github.com/user-attachments/assets/62978731-5c53-4613-a59f-48392b34fc51" /> | <img width="265" height="116" alt="image" src="https://github.com/user-attachments/assets/7a52345b-67ce-45e3-959b-cf7d64b21a44" /> |
 
 For `if` parameter, see
 [GitHub Actions Reference](https://help.github.com/en/actions/reference/context-and-expression-syntax-for-github-actions#job-status-check-functions)
@@ -169,7 +171,7 @@ Some fields support markdown syntax.
 
 | Discord | Slack |
 | - | - |
-| ![image](https://user-images.githubusercontent.com/33576079/212482315-52429bbd-b7b9-456a-8ee8-ee26aa2a0fb1.png) | |
+| <img width="283" height="127" alt="image" src="https://github.com/user-attachments/assets/62978731-5c53-4613-a59f-48392b34fc51" /> | <img width="265" height="116" alt="image" src="https://github.com/user-attachments/assets/7a52345b-67ce-45e3-959b-cf7d64b21a44" /> |
 
 ### Mention to user/role
 
