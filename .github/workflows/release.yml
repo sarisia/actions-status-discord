@@ -118,10 +118,11 @@ jobs:
           name: dist
 
       - uses: ./
+        id: e2e
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
           status: Success
-          content: "hey <@316911818725392384>"
+          content: "hey <@316911818725392384> <@US1PSMA4D>"
           title: "e2e - ${{ inputs.version }} - ${{ matrix.os }}"
           description: |
             Tag: `${{ inputs.version }}`
@@ -133,6 +134,13 @@ jobs:
           color: 0xFFFFFF
           username: GitHub Actions
           avatar_url: ${{ secrets.AVATAR_URL }}
+
+      - uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK }}
+          webhook-type: incoming-webhook
+          payload: ${{ steps.e2e.outputs.slack_payload }}
+          errors: true
 
   draft:
     needs: build

@@ -32,7 +32,7 @@ Post GitHub Actions status to Discord as an beautiful embed
   with:
     ack_no_webhook: true
 
-- uses: slackapi/slack-github-action@v2
+- uses: slackapi/slack-github-action@v4
   if: always()
   with:
     webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
@@ -252,7 +252,7 @@ Use the [official Slack action](https://github.com/slackapi/slack-github-action)
   with:
     ack_no_webhook: true # set this if you post to Slack only
 
-- uses: slackapi/slack-github-action@v2
+- uses: slackapi/slack-github-action@v4
   if: always()
   with:
     webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
