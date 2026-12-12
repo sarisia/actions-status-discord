@@ -47,3 +47,38 @@ export function fitContent(content: string): string {
 
     return content
 }
+
+export function fitSlackBlocks(blocks: any[]): any[] {
+    for (const block of blocks) {
+        if (block.type !== 'section') {
+            continue
+        }
+        if (block.text) {
+            const textLen = block.text.text.length
+            if (textLen > constants.MAX_SLACK_SECTION_TEXT_LENGTH) {
+                logWarning(`slack section text must be shorter than ${constants.MAX_SLACK_SECTION_TEXT_LENGTH}, got ${textLen}\n    ${block.text.text}`)
+                block.text.text = truncStr(block.text.text, constants.MAX_SLACK_SECTION_TEXT_LENGTH)
+            }
+        }
+        if (block.fields) {
+            for (const field of block.fields) {
+                const fieldLen = field.text.length
+                if (fieldLen > constants.MAX_SLACK_SECTION_FIELD_LENGTH) {
+                    logWarning(`slack section field must be shorter than ${constants.MAX_SLACK_SECTION_FIELD_LENGTH}, got ${fieldLen}\n    ${field.text}`)
+                    field.text = truncStr(field.text, constants.MAX_SLACK_SECTION_FIELD_LENGTH)
+                }
+            }
+        }
+    }
+
+    return blocks
+}
+
+export function fitSlackText(text: string, length: number, name: string): string {
+    if (text.length > length) {
+        logWarning(`slack ${name} must be shorter than ${length}, got ${text.length}\n    ${text}`)
+        return truncStr(text, length)
+    }
+
+    return text
+}

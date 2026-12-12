@@ -1,5 +1,9 @@
 import * as core from '@actions/core'
+import type { context } from '@actions/github'
 import { logWarning, stob } from './utils'
+
+// The subset of github.context used to build payloads, so callers can pass their own.
+export type Context = Pick<typeof context, 'repo' | 'eventName' | 'ref' | 'workflow' | 'actor' | 'payload' | 'serverUrl' | 'runId'>
 
 export interface Inputs {
     webhooks: string[]

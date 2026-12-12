@@ -1,4 +1,4 @@
-import { fitEmbed, truncStr } from '../src/validate'
+import { fitEmbed, fitSlackBlocks, truncStr } from '../src/validate'
 import * as constants from '../src/constants'
 
 describe('truncStr(string)', () => {
@@ -291,5 +291,23 @@ describe('fitEmbed(embed)', () => {
 
         const got = fitEmbed(input)
         expect(got).toStrictEqual(want)
+    })
+})
+
+describe('fitSlackBlocks(blocks)', () => {
+    test('too long section text and fields', () => {
+        const longText = 'a'.repeat(constants.MAX_SLACK_SECTION_TEXT_LENGTH + 1)
+        const longField = 'b'.repeat(constants.MAX_SLACK_SECTION_FIELD_LENGTH + 1)
+        const input = [
+            { type: 'section', text: { type: 'mrkdwn', text: longText } },
+            { type: 'section', fields: [{ type: 'mrkdwn', text: longField }, { type: 'mrkdwn', text: 'short' }] },
+            { type: 'context', elements: [{ type: 'mrkdwn', text: longText }] },
+        ]
+        const want = [
+            { type: 'section', text: { type: 'mrkdwn', text: truncStr(longText, constants.MAX_SLACK_SECTION_TEXT_LENGTH) } },
+            { type: 'section', fields: [{ type: 'mrkdwn', text: truncStr(longField, constants.MAX_SLACK_SECTION_FIELD_LENGTH) }, { type: 'mrkdwn', text: 'short' }] },
+            { type: 'context', elements: [{ type: 'mrkdwn', text: longText }] },
+        ]
+        expect(fitSlackBlocks(input)).toStrictEqual(want)
     })
 })

@@ -21,3 +21,8 @@ export function logWarning(msg: string) {
 export function stob(s: string): boolean {
     return s.trim().toLowerCase() === 'true'
 }
+
+// https://docs.slack.dev/messaging/formatting-message-text#escaping
+export function escapeSlack(s: string): string {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}

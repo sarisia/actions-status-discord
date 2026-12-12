@@ -31,9 +31,9 @@ jest.unstable_mockModule('../src/format', () => ({
 }))
 
 // mocks must be registered before importing modules that depend on them
-const { getPayload } = await import('../src/main')
+const { getDiscordPayload } = await import('../src/discord')
 
-describe('getPayload(Inputs)', () => {
+describe('getDiscordPayload(Inputs)', () => {
     const baseInputs: Inputs = {
         nocontext: false,
         noprefix: false,
@@ -89,7 +89,7 @@ describe('getPayload(Inputs)', () => {
                 ]
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("nodetail", () => {
@@ -104,7 +104,7 @@ describe('getPayload(Inputs)', () => {
                 timestamp: expect.any(String)
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("nodetail with job", () => {
@@ -121,7 +121,7 @@ describe('getPayload(Inputs)', () => {
                 title: 'nodetail title'
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("nocontext", () => {
@@ -137,7 +137,7 @@ describe('getPayload(Inputs)', () => {
                 title: "Success: nocontext title"
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("nocontext with notimestamp", () => {
@@ -153,7 +153,7 @@ describe('getPayload(Inputs)', () => {
                 title: "Success: nocontext title"
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
 
@@ -195,7 +195,7 @@ describe('getPayload(Inputs)', () => {
                 ]
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("noprefix", () => {
@@ -238,7 +238,7 @@ describe('getPayload(Inputs)', () => {
                 ]
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("description", () => {
@@ -281,7 +281,7 @@ describe('getPayload(Inputs)', () => {
                 ]
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("title", () => {
@@ -323,7 +323,7 @@ describe('getPayload(Inputs)', () => {
                 ]
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("url", () => {
@@ -367,7 +367,7 @@ describe('getPayload(Inputs)', () => {
                 ]
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("image", () => {
@@ -453,7 +453,7 @@ describe('getPayload(Inputs)', () => {
                 ]
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("no color defaults to job status color", () => {
@@ -495,7 +495,7 @@ describe('getPayload(Inputs)', () => {
                 ]
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("color 0 is accepted", () => {
@@ -537,7 +537,7 @@ describe('getPayload(Inputs)', () => {
                 ]
             }]
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
 
@@ -581,7 +581,7 @@ describe('getPayload(Inputs)', () => {
             }],
             username: 'username test'
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("avatar_url", () => {
@@ -624,7 +624,7 @@ describe('getPayload(Inputs)', () => {
             }],
             avatar_url: "https://avatar.invalid/avatar.png"
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 
     test("content", () => {
@@ -667,6 +667,6 @@ describe('getPayload(Inputs)', () => {
             }],
             content: "hey i'm mentioning <@316911818725392384>"
         }
-        expect(getPayload(inputs)).toStrictEqual(want)
+        expect(getDiscordPayload(inputs)).toStrictEqual(want)
     })
 })

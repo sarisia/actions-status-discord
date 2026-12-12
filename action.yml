@@ -66,6 +66,8 @@ inputs:
 outputs:
   payload:
     description: "Discord webhook payload"
+  slack_payload:
+    description: "Slack message payload equivalent to the Discord one. NOT SENT BY THIS ACTION, so you need to send it yourself (e.g. with slackapi/slack-github-action)."
 
 runs:
   using: "node24"

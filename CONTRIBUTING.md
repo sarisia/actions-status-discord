@@ -15,3 +15,15 @@
 ```
 $ npm run deps
 ```
+
+## Local demo
+
+Posts the README "Usage" samples (Minimum, Full options, No detail) to Discord and Slack, e.g. to take screenshots.
+Payloads are always printed; each webhook is only called when set in `.env` of the current directory.
+
+```
+$ cp .env.example .env  # then fill in webhooks
+$ npm run demo
+```
+
+Variables set in the shell override `.env`. `SLACK_WEBHOOK` must be an incoming webhook.

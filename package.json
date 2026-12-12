@@ -5,7 +5,8 @@
   "main": "lib/index.js",
   "scripts": {
     "test": "NODE_OPTIONS=--experimental-vm-modules jest --verbose --ci",
-    "build": "ncc build -o lib --minify src/main.ts",
+    "build": "ncc build -o lib --minify src/index.ts",
+    "demo": "ncc run scripts/demo.ts",
     "deps": "ncu --doctor -u"
   },
   "author": "Sarisia",
