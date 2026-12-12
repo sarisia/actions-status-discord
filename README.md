@@ -1,14 +1,16 @@
-# Actions Status Discord
+# Actions Status Discord (and Slack!)
 
-Post GitHub Actions status to Discord as an beautiful embed
+Post GitHub Actions status to Discord as an beautiful embed.
+
+**Now with Slack support ✨**
 
 | Discord | Slack |
 | - | - |
 | <img width="335" height="224" alt="image" src="https://github.com/user-attachments/assets/c0aa6da3-093d-4341-9577-47349e6fbc4f" /> | <img width="398" height="225" alt="image" src="https://github.com/user-attachments/assets/8b504995-a2dd-4006-a29c-954061ab09f5" /> |
 
-- :sushi: **_Super Easy!_** Works perfectly out of the box, also super customizable!
-- :sushi: **_OS & Arch-agnostic!_** Tested against all GitHub-hosted runners including Ubuntu ARM and macOS Apple Silicon. [Check out test workflow](https://github.com/sarisia/actions-status-discord/actions/workflows/release.yml)
-- :sushi: **_Fast!_** JavaScript action! Faster than ones written as Docker container action
+- 🍣 **_Super Easy!_** Works perfectly out of the box, also super customizable!
+- 🍣 **_OS & Arch-agnostic!_** Tested against all GitHub-hosted runners including Ubuntu ARM and macOS Apple Silicon. [Check out test workflow](https://github.com/sarisia/actions-status-discord/actions/workflows/release.yml)
+- 🍣 **_Fast!_** JavaScript action! Faster than ones written as Docker container action
 
 ## Usage
 
@@ -16,7 +18,7 @@ Post GitHub Actions status to Discord as an beautiful embed
 
 ```yaml
 - uses: sarisia/actions-status-discord@v1
-  if: always()
+  if: always() # make sure failure is reported
   with:
     webhook: ${{ secrets.DISCORD_WEBHOOK }}
 ```
@@ -27,10 +29,10 @@ Post GitHub Actions status to Discord as an beautiful embed
 
 ```yaml
 - uses: sarisia/actions-status-discord@v1
-  if: always()
-  id: status
+  if: always() # make sure failure is reported
+  id: status # give this step an ID to reference its outputs later
   with:
-    ack_no_webhook: true
+    ack_no_webhook: true # suppress "no webhook given" warning
 
 - uses: slackapi/slack-github-action@v4
   if: always()
@@ -48,18 +50,18 @@ See [Post to Slack](#post-to-slack) for details.
 
 ```yaml
 - uses: sarisia/actions-status-discord@v1
-  if: always()
+  if: always() # make sure failure is reported
   with:
     webhook: ${{ secrets.DISCORD_WEBHOOK }}
     status: ${{ job.status }}
-    content: "Hey <@316911818725392384> <@US1PSMA4D>"
+    content: "Hey <@316911818725392384> <@US1PSMA4D>" # send ping to both Discord and Slack user
     title: "deploy"
     description: "Build and deploy to GitHub Pages"
     image: ${{ secrets.EMBED_IMAGE }}
     color: 0x0000ff
     url: "https://github.com/sarisia/actions-status-discord"
-    username: GitHub Actions
-    avatar_url: ${{ secrets.AVATAR_URL }}
+    username: GitHub Actions # won't work for Slack webhook (use Slack bot token)
+    avatar_url: ${{ secrets.AVATAR_URL }} # won't work for Slack webhook (use Slack bot token)
 ```
 
 | Discord | Slack |
@@ -70,7 +72,7 @@ See [Post to Slack](#post-to-slack) for details.
 
 ```yaml
 - uses: sarisia/actions-status-discord@v1
-  if: always()
+  if: always() # make sure failure is reported
   with:
     webhook: ${{ secrets.DISCORD_WEBHOOK }}
     nodetail: true
@@ -85,52 +87,49 @@ See [Post to Slack](#post-to-slack) for details.
 | - | - |
 | <img width="283" height="127" alt="image" src="https://github.com/user-attachments/assets/62978731-5c53-4613-a59f-48392b34fc51" /> | <img width="265" height="116" alt="image" src="https://github.com/user-attachments/assets/7a52345b-67ce-45e3-959b-cf7d64b21a44" /> |
 
-For `if` parameter, see
-[GitHub Actions Reference](https://help.github.com/en/actions/reference/context-and-expression-syntax-for-github-actions#job-status-check-functions)
-
 ## Configuration
 
 ### Environment Variables
 
 | Key | Value | Description |
 | - | - | - |
-| DISCORD_WEBHOOK | Discord webhook endpoind like:<br>`https://discordapp.com/api/webhooks/...` | You can provide webhook via inputs either.<br>**DO NOT APPEND [`/github` SUFFIX](https://discord.com/developers/docs/resources/webhook#execute-githubcompatible-webhook)!**
+| `DISCORD_WEBHOOK` | Discord webhook endpoind like:<br>`https://discordapp.com/api/webhooks/...` | You can provide webhook via inputs either.<br>**DO NOT APPEND [`/github` SUFFIX](https://discord.com/developers/docs/resources/webhook#execute-githubcompatible-webhook)!**
 
 ### Inputs
 
 #### General customizations
 
-| Key | Required | Value | Default | Discord | Slack | Description |
-| - | - | - | - | - | - | - |
-| webhook | No | String | `env.DISCORD_WEBHOOK` | ✅ | | Discord webhook endpoind like:<br>`https://discordapp.com/api/webhooks/...`<br>This overrides `env.DISCORD_WEBHOOK`.<br>**DO NOT APPEND [`/github` SUFFIX](https://discord.com/developers/docs/resources/webhook#execute-githubcompatible-webhook)!**<br>ℹ️ Slack: not used, since the Slack action sends the message, not this action. |
-| status | No | `Success`, `Failure` or `Cancelled` | `${{ job.status }}` | ✅ | ✅ | See [Document for `job` context](https://help.github.com/en/actions/reference/context-and-expression-syntax-for-github-actions#job-context) |
-| content | No | String | | ✅ markdown | ✅ markdown | Content. Shown as an message outside of the embed. See [Mention to user/role](#mention-to-user/role) |
-| title | No | String | `${{ github.workflow}}` | ✅ markdown | ✅ markdown | String included in embed title. |
-| description | No | String | | ✅ markdown | ✅ markdown | Description included in message |
-| image | No | String | | ✅ | ⚠️ | Image attached to the message<br>⚠️ Slack: the whole message is rejected if Slack cannot download the image. |
-| color | No | Hex string like: `0xFFFFFF` | | ✅ | ✅ | Overrides Discord embed color |
-| url | No | String | | ✅ | ✅ | URL to jump when the title is clicked |
-| username | No | String | | ✅ | ⚠️ | Overrides Discord webhook username<br>⚠️ Slack: ignored on incoming webhooks of Slack apps. When sending with the `chat.postMessage` method, your Slack app needs the `chat:write.customize` bot token scope (add it in your app's **OAuth & Permissions** page, then reinstall the app). |
-| avatar_url | No | String | | ✅ | ⚠️ | Overrides Discord webhook avatar url<br>⚠️ Slack: ignored on incoming webhooks of Slack apps. When sending with the `chat.postMessage` method, your Slack app needs the `chat:write.customize` bot token scope (add it in your app's **OAuth & Permissions** page, then reinstall the app). |
+| Key | Value | Default | Discord | Slack | Description |
+| - | - | - | - | - | - |
+| `webhook` | String | `env.DISCORD_WEBHOOK` | ✅ | | Discord webhook endpoind like:<br>`https://discordapp.com/api/webhooks/...`<br>This overrides `env.DISCORD_WEBHOOK`.<br>**DO NOT APPEND [`/github` SUFFIX](https://discord.com/developers/docs/resources/webhook#execute-githubcompatible-webhook)!**<br>ℹ️ Slack: not used, since the Slack action sends the message, not this action. |
+| `status` | `Success`, `Failure` or `Cancelled` | `${{ job.status }}` | ✅ | ✅ | See [Document for `job` context](https://help.github.com/en/actions/reference/context-and-expression-syntax-for-github-actions#job-context) |
+| `content` | String<br>Markdown | | ✅ | ✅ | Content. Shown as an message outside of the embed. See [Mention to user/role](#mention-to-user/role) |
+| `title` | String<br>Markdown | `${{ github.workflow}}` | ✅ | ✅ | String included in embed title. |
+| `description` | String<br>Markdown | | ✅ | ✅ | Description included in message |
+| `image` | String | | ✅ | ⚠️ | Image attached to the message<br>⚠️ Slack: the whole message is rejected if Slack cannot download the image. |
+| `color` | Hex string like: `0xFFFFFF` | | ✅ | ✅ | Overrides Discord embed color |
+| `url` | String | | ✅ | ✅ | URL to jump when the title is clicked |
+| `username` | String | | ✅ | ⚠️ | Overrides Discord webhook username<br>⚠️ Slack: ignored on incoming webhooks of Slack apps. When sending with the `chat.postMessage` method, your Slack app needs the `chat:write.customize` bot token scope (add it in your app's **OAuth & Permissions** page, then reinstall the app). |
+| `avatar_url` | String | | ✅ | ⚠️ | Overrides Discord webhook avatar url<br>⚠️ Slack: ignored on incoming webhooks of Slack apps. When sending with the `chat.postMessage` method, your Slack app needs the `chat:write.customize` bot token scope (add it in your app's **OAuth & Permissions** page, then reinstall the app). |
 
 #### Advanced usages
 
-| Key | Required | Value | Default | Discord | Slack | Description |
-| - | - | - | - | - | - | - |
-| nofail | No | `true` or `false` | `true` | ✅ | | This action won't make workflow failed by default. If set to `false`, this action will set status failed when failed to notify.<br>ℹ️ Slack: has no effect on Slack delivery, since the Slack action sends the message, not this action. |
-| nocontext | No | `true` or `false` | `false` | ✅ | ✅ | Set `true` to suppress GitHub context fields (`Repository`, `Ref`, etc). |
-| noprefix | No | `true` or `false` | `false` | ✅ | ✅ | Set `true` to avoid appending job status (`Success: `, etc.) to title |
-| nodetail | No | `true` or `false` | `false` | ✅ | ✅ | Set `true` will set both `nocontext` and `noprefix` to `true` |
-| notimestamp | No | `true` or `false` | `false` | ✅ | ✅ | Set `true` to avoid appending timestamp |
-| ack_no_webhook | No | `true` or `false` | `false` | ✅ | ⚠️ | Set `true` to suppress error which raised when webhook is not set<br>⚠️ Slack: required when posting to Slack only, since no Discord webhook is set. |
+| Key | Value | Default | Discord | Slack | Description |
+| - | - | - | - | - | - |
+| `nofail` | `true` or `false` | `true` | ✅ | | This action won't make workflow failed by default. If set to `false`, this action will set status failed when failed to notify.<br>ℹ️ Slack: has no effect on Slack delivery, since the Slack action sends the message, not this action. |
+| `nocontext` | `true` or `false` | `false` | ✅ | ✅ | Set `true` to suppress GitHub context fields (`Repository`, `Ref`, etc). |
+| `noprefix` | `true` or `false` | `false` | ✅ | ✅ | Set `true` to avoid appending job status (`Success: `, etc.) to title |
+| `nodetail` | `true` or `false` | `false` | ✅ | ✅ | Set `true` will set both `nocontext` and `noprefix` to `true` |
+| `notimestamp` | `true` or `false` | `false` | ✅ | ✅ | Set `true` to avoid appending timestamp |
+| `ack_no_webhook` | `true` or `false` | `false` | ✅ | ⚠️ | Set `true` to suppress error which raised when webhook is not set<br>⚠️ Slack: required when posting to Slack only, since no Discord webhook is set. |
 
 
 <details>
 <summary>Show deprecated</summary>
 
-| Key | Required | Value | Default | Discord | Slack | Description |
-| - | - | - | - | - | - | - |
-| job | No | String | | ✅ markdown | ✅ markdown | **Deprecated. Will be removed in v2**<br>Job name included in message title. Overrides `title` input. |
+| Key | Value | Default | Discord | Slack | Description |
+| - | - | - | - | - | - |
+| `job` | String<br>Markdown | | ✅ | ✅ | **Deprecated. Will be removed in v2**<br>Job name included in message title. Overrides `title` input. |
 
 </details>
 
@@ -147,8 +146,8 @@ Just change `job` to `title` in your workflow file to make it work. -->
 
 | Key | Description |
 | - | - |
-| payload | Discord webhook payload. See [Full payload control](#full-payload-control) |
-| slack_payload | Slack message payload equivalent to `payload`.<br>**NOT SENT BY THIS ACTION**, so you need to send it yourself. See [Post to Slack](#post-to-slack) |
+| `payload` | Discord webhook payload. See [Full payload control](#full-payload-control) |
+| `slack_payload` | Slack message payload equivalent to `payload`.<br>**NOT SENT BY THIS ACTION**, so you need to send it yourself. See [Post to Slack](#post-to-slack) |
 
 
 ## Tips
@@ -249,10 +248,10 @@ Use the [official Slack action](https://github.com/slackapi/slack-github-action)
 
 ```yaml
 - uses: sarisia/actions-status-discord@v1
-  if: always()
-  id: status
+  if: always() # make sure failure is reported
+  id: status # give this step an ID to reference its outputs later
   with:
-    ack_no_webhook: true # set this if you post to Slack only
+    ack_no_webhook: true # suppress "no webhook given" warning
 
 - uses: slackapi/slack-github-action@v4
   if: always()
