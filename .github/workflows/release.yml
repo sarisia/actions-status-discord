@@ -60,15 +60,12 @@ jobs:
             npm ci
             npm run build
 
-      - name: generate artifact attestation for action.yml
+      - name: generate artifact attestation
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
         with:
-          subject-path: action.yml
-
-      - name: generate artifact attestation for lib/index.js
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
-        with:
-          subject-path: lib/index.js
+          subject-path: |
+            action.yml
+            lib/index.js
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: upload
@@ -186,6 +183,19 @@ jobs:
               tree: tree.sha,
               parents: [context.sha],
             })
+
+            // Release tags point to build commits, so compare source trees via the -src tags instead.
+            const { data: latest } = await github.rest.repos.getLatestRelease({ owner, repo })
+            const previous = `${latest.tag_name}-src`
+            const { data: notes } = await github.rest.repos.generateReleaseNotes({
+              owner,
+              repo,
+              tag_name: version,
+              target_commitish: context.sha,
+              previous_tag_name: previous,
+            })
+            const body = notes.body.replace(`${previous}...${version}`, `${previous}...${version}-src`)
+
             const { data: release } = await github.rest.repos.createRelease({
               owner,
               repo,
@@ -193,7 +203,7 @@ jobs:
               target_commitish: commit.sha,
               name: version,
               draft: true,
-              generate_release_notes: true,
+              body,
             })
             core.notice(`Draft release ${version} created on ${commit.sha}: ${release.html_url}`)
 
