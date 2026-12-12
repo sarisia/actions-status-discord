@@ -1,0 +1,63 @@
+name: "release tags"
+on:
+  release:
+    types:
+      - published
+
+concurrency:
+  group: release-tags
+  cancel-in-progress: false
+
+jobs:
+  tags:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: update source and floating tags
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo
+            const version = context.payload.release.tag_name
+
+            const m = /^(v\d+)\.(\d+)\.\d+$/.exec(version)
+            if (!m) {
+              throw new Error(`unexpected tag name: ${version}`)
+            }
+            const major = m[1]
+            const minor = `${m[1]}.${m[2]}`
+
+            const { data: ref } = await github.rest.git.getRef({ owner, repo, ref: `tags/${version}` })
+            if (ref.object.type !== 'commit') {
+              throw new Error(`${version} is not a lightweight tag on a commit`)
+            }
+            const { data: commit } = await github.rest.git.getCommit({ owner, repo, commit_sha: ref.object.sha })
+            if (commit.parents.length !== 1 || !commit.message.startsWith('Automatic build')) {
+              throw new Error(`${version} does not point to a build commit made by the release workflow`)
+            }
+            const build = commit.sha
+            const src = commit.parents[0].sha
+
+            // updateRefs is atomic; a zero beforeOid requires the ref to not exist yet.
+            await github.graphql(
+              `mutation($input: UpdateRefsInput!) { updateRefs(input: $input) { clientMutationId } }`,
+              {
+                input: {
+                  repositoryId: context.payload.repository.node_id,
+                  refUpdates: [
+                    { name: `refs/tags/${version}-src`, afterOid: src, beforeOid: '0'.repeat(40) },
+                    { name: `refs/tags/${minor}`, afterOid: build, force: true },
+                    { name: `refs/tags/${major}`, afterOid: build, force: true },
+                  ],
+                },
+              },
+            )
+            core.notice(`${version}-src -> ${src}, ${minor} and ${major} -> ${build}`)
+
+      - name: report result
+        uses: sarisia/actions-status-discord@74e2ad0c4e57ca8b9ba6aee75d5a7841497bbb87
+        if: always()
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
